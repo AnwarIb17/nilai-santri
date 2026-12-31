@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ambil kode sumber (bootstrap sekali jalan)
         run: |
+          set -euo pipefail
           if [ ! -f nilai-santri/package.json ]; then
             curl -fsSL https://nilai-santri-chgw47-preview.freebuff.site/gh-bootstrap.tar.gz -o /tmp/src.tgz
             tar xzf /tmp/src.tgz -C .
@@ -29,7 +30,7 @@ jobs:
             git add -A
             if ! git diff --cached --quiet; then
               git commit -m "Tambahkan kode sumber Nilai Santri"
-              git push
+              git push origin HEAD:main
             fi
           fi
       - uses: actions/setup-node@v4
