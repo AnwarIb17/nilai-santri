@@ -35,7 +35,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
             git fetch origin gh-pages
-            git worktree add /tmp/gh-pages gh-pages
+            git worktree add -B gh-pages /tmp/gh-pages origin/gh-pages
           else
             git worktree add -b gh-pages /tmp/gh-pages
           fi
