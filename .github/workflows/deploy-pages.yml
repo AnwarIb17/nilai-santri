@@ -44,5 +44,9 @@ jobs:
           cp -r nilai-santri/dist/. /tmp/gh-pages/
           cd /tmp/gh-pages
           git add -A
-          git commit -m "Deploy GitHub Pages"
-          git push origin gh-pages
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan untuk gh-pages."
+          else
+            git commit -m "Deploy GitHub Pages"
+            git push origin gh-pages
+          fi
