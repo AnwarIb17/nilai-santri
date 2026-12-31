@@ -1,0 +1,20 @@
+{
+  "name": "Nilai Santri",
+  "short_name": "Nilai Santri",
+  "description": "Aplikasi input, persetujuan, rekap, dan ranking nilai santri pondok pesantren.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaf7f2",
+  "theme_color": "#0e7a5f",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

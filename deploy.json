@@ -1,0 +1,13 @@
+{
+  "entrypoint": "nilai-santri/worker.js",
+  "compatibilityDate": "2026-12-29",
+  "modules": [
+    {
+      "name": "nilai-santri/worker.js",
+      "type": "esm",
+      "path": "nilai-santri/worker.js"
+    }
+  ],
+  "assetsDirectory": "nilai-santri/dist",
+  "spa": true
+}
