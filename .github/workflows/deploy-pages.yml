@@ -7,32 +7,16 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  build-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ambil kode sumber (bootstrap sekali jalan)
-        run: |
-          set -euo pipefail
-          if [ ! -f nilai-santri/package.json ]; then
-            curl -fsSL https://nilai-santri-chgw47-preview.freebuff.site/gh-bootstrap.tar.gz -o /tmp/src.tgz
-            tar xzf /tmp/src.tgz -C .
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            if ! git diff --cached --quiet; then
-              git commit -m "Tambahkan kode sumber Nilai Santri"
-              git push origin HEAD:main
-            fi
-          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -44,19 +28,21 @@ jobs:
         working-directory: nilai-santri
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: nilai-santri/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Terbitkan ke cabang gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages
+            git worktree add /tmp/gh-pages gh-pages
+          else
+            git worktree add -b gh-pages /tmp/gh-pages
+          fi
+          find /tmp/gh-pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          touch /tmp/gh-pages/.nojekyll
+          cp -r nilai-santri/dist/. /tmp/gh-pages/
+          cd /tmp/gh-pages
+          git add -A
+          git commit -m "Deploy GitHub Pages"
+          git push origin gh-pages
